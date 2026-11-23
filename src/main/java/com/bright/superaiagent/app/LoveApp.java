@@ -3,6 +3,8 @@ package com.bright.superaiagent.app;
 import com.bright.superaiagent.advisor.MyLoggerAdvisor;
 import com.bright.superaiagent.advisor.ReReadingAdvisor;
 import com.bright.superaiagent.chatmemory.FileBasedChatMemory;
+import com.bright.superaiagent.rag.LoveAppRagCustomAdvisorFactory;
+import com.bright.superaiagent.rag.QueryRewriter;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
@@ -107,11 +109,16 @@ public class LoveApp {
     @Resource
     private VectorStore pgVectorVectorStore;
 
+    @Resource
+    private QueryRewriter queryRewriter;
     //AI 恋爱知识库问答功能
     @Resource
     private VectorStore loveAppVectorStore;
     //和RAG知识库对话
     public String doChatWithRag(String message, String chatId){
+        String rewrittenMessage = queryRewriter.doQueryRewrite(message);
+
+
         ChatResponse chatResponse = chatClient
                 .prompt()
                 .user(message)
@@ -124,7 +131,8 @@ public class LoveApp {
                 //基于在线的知识库
 //                .advisors(loveAppRagCloudAdvisor)
                 //基于PG向量数据库的RAG
-                .advisors(QuestionAnswerAdvisor.builder(pgVectorVectorStore).build())
+//                .advisors(QuestionAnswerAdvisor.builder(pgVectorVectorStore).build())
+                .advisors(LoveAppRagCustomAdvisorFactory.createLoveAppRagCustomAdvisor(pgVectorVectorStore,"已婚"))
                 .call()
                 .chatResponse();
         String content = chatResponse.getResult().getOutput().getText();

@@ -29,12 +29,18 @@ public class LoveAppDocumentLoader {
             Resource[] resources = resourcePatternResolver.getResources("classpath:document/*.md");
             for (Resource resource : resources){
                 String filename = resource.getFilename();
+                String status = filename.replaceFirst("^.* - (单身|恋爱|已婚)篇\\.md$", "$1");
+
+                if (status.equals(filename)) {
+                    throw new IllegalArgumentException("无法从 Markdown 文件名识别婚恋状态: " + filename);
+                }
 
                 MarkdownDocumentReaderConfig config = MarkdownDocumentReaderConfig.builder()
                         .withHorizontalRuleCreateDocument(true)
                         .withIncludeCodeBlock(false)
                         .withIncludeBlockquote(false)
                         .withAdditionalMetadata("filename", filename)
+                        .withAdditionalMetadata("status", status)
                         .build();
 
                 MarkdownDocumentReader reader = new MarkdownDocumentReader(resource, config);

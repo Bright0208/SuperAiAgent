@@ -37,7 +37,7 @@ public class PgVectorVectorStoreConfig {
                 .build();
     }
 
-    @Bean
+//    @Bean
     InitializingBean pgVectorDocumentInitializer(@Qualifier("pgVectorVectorStore") VectorStore vectorStore,
                                                  LoveAppDocumentLoader documentLoader) {
         return () -> vectorStore.add(documentLoader.loadMarkdowns());
