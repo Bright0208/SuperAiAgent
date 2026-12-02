@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: ImageSearchMCPServer
+  profiles:
+    active:
+      - stdio
+      - local
+server:
+  port: 8123
+

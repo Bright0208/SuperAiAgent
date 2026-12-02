@@ -1,0 +1,14 @@
+spring:
+  ai:
+    mcp:
+      server:
+        name: Image-search
+        version: 0.0.1
+        type: SYNC  # or ASYNC
+        stdio: true
+        annotation-scanner:
+          enabled: true
+
+  main:
+    web-application-type: none
+    banner-mode: off
